@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swivel Sparkling: give it a turn</title>
+  <meta name="description" content="Swivel is a lightly sparkling fruit soda with real juice and no artificial colours. Six flavours, made in Makati.">
+  <meta name="theme-color" content="#A3124A">
+  <!-- Link previews. og:image must be the full address (Facebook/Messenger). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Swivel Sparkling: give it a turn">
+  <meta property="og:description" content="Six fruit sodas with real juice and no artificial colours. Made in Makati.">
+  <meta property="og:image" content="https://swivel-sparkling.netlify.app/img/og.jpg">
+  <meta property="og:url" content="https://swivel-sparkling.netlify.app/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A turntable of Swivel cans on deep cherry red, with cherries and ice floating around them.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/can.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Decide before first paint whether the intro loader shows (once per visit, never for reduce motion).
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var seen = false;
+      try { seen = sessionStorage.getItem('swivel-intro') === '1'; } catch (e) {}
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.indexOf('still') > -1;
+      if (!seen && !still) d.classList.add('has-loader');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__inner">
+      <p class="loader__mark">sw<span class="logo__i">ı<svg viewBox="0 0 20 26" class="logo__pull"><path d="M10 1.5c4.4 0 7.5 2.6 7.5 6.3v9.6c0 4.4-3.4 7.1-7.5 7.1s-7.5-2.7-7.5-7.1V7.8C2.5 4.1 5.6 1.5 10 1.5Zm0 11.2c-2 0-3.4 1.3-3.4 3.2v1.4c0 1.9 1.4 3.2 3.4 3.2s3.4-1.3 3.4-3.2v-1.4c0-1.9-1.4-3.2-3.4-3.2Z" fill-rule="evenodd"/><circle cx="10" cy="7.2" r="1.9" class="logo__rivet"/></svg></span>vel</p>
+      <p class="loader__count"><span>0</span></p>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Swivel, back to top">
+      <span aria-hidden="true">sw<span class="logo__i">ı<svg viewBox="0 0 20 26" class="logo__pull"><path d="M10 1.5c4.4 0 7.5 2.6 7.5 6.3v9.6c0 4.4-3.4 7.1-7.5 7.1s-7.5-2.7-7.5-7.1V7.8C2.5 4.1 5.6 1.5 10 1.5Zm0 11.2c-2 0-3.4 1.3-3.4 3.2v1.4c0 1.9 1.4 3.2 3.4 3.2s3.4-1.3 3.4-3.2v-1.4c0-1.9-1.4-3.2-3.4-3.2Z" fill-rule="evenodd"/><circle cx="10" cy="7.2" r="1.9" class="logo__rivet"/></svg></span>vel</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#flavours">Flavours</a></li>
+        <li class="nav__story"><a href="#story">Story</a></li>
+        <li><a href="#find">Find it</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="turn" id="flavours" aria-labelledby="turn-title">
+      <div class="turn__stage" id="top">
+        <h1 class="turn__title" id="turn-title">Swivel sparkling fruit soda. Give it a turn.</h1>
+        <p class="turn__word" aria-hidden="true"></p>
+        <div class="turn__glow" aria-hidden="true"></div>
+        <canvas class="turn__fizz" aria-hidden="true"></canvas>
+        <div class="turn__slots" aria-hidden="true"></div>
+        <div class="turn__ring" aria-hidden="true"><div class="turn__disc"></div></div>
+        <ol class="turn__captions" aria-hidden="true"></ol>
+
+        <ol class="flavours">
+          <li class="flavour" style="--bg:#A3124A;--ink:#FFF6E8" data-word="Cherry" data-fizz="0.7" data-fruit="cherry">
+            <p class="flavour__num">01</p>
+            <h2 class="flavour__name">Black Cherry</h2>
+            <p class="flavour__note">Dark, ripe cherry with a little almond on the finish.</p>
+            <p class="flavour__meta">330 ml · 85 kcal · ₱65</p>
+          </li>
+          <li class="flavour" style="--bg:#B5CF00;--ink:#17130F" data-word="Lime" data-fizz="0.9" data-fruit="lime">
+            <p class="flavour__num">02</p>
+            <h2 class="flavour__name">Key Lime</h2>
+            <p class="flavour__note">Sharp lime zest and a pinch of sea salt.</p>
+            <p class="flavour__meta">330 ml · 80 kcal · ₱65</p>
+          </li>
+          <li class="flavour" style="--bg:#5A2BC4;--ink:#FFF6E8" data-word="Grape" data-fizz="0.5" data-fruit="grape">
+            <p class="flavour__num">03</p>
+            <h2 class="flavour__name">Concord Grape</h2>
+            <p class="flavour__note">Deep grape that tastes of the skin, not the sweets.</p>
+            <p class="flavour__meta">330 ml · 90 kcal · ₱65</p>
+          </li>
+          <li class="flavour" style="--bg:#FF8566;--ink:#17130F" data-word="Peach" data-fizz="0.4" data-fruit="peach">
+            <p class="flavour__num">04</p>
+            <h2 class="flavour__name">White Peach</h2>
+            <p class="flavour__note">Soft and floral, barely sweet.</p>
+            <p class="flavour__meta">330 ml · 85 kcal · ₱65</p>
+          </li>
+          <li class="flavour" style="--bg:#FFB300;--ink:#17130F" data-word="Pineapple" data-fizz="0.8" data-fruit="pineapple">
+            <p class="flavour__num">05</p>
+            <h2 class="flavour__name">Pineapple</h2>
+            <p class="flavour__note">Golden pineapple with a squeeze of ginger.</p>
+            <p class="flavour__meta">330 ml · 95 kcal · ₱65</p>
+          </li>
+          <li class="flavour" style="--bg:#2447D6;--ink:#FFF6E8" data-word="Blueberry" data-fizz="0.6" data-fruit="blueberry">
+            <p class="flavour__num">06</p>
+            <h2 class="flavour__name">Blueberry</h2>
+            <p class="flavour__note">Wild blueberry and a hint of vanilla bean.</p>
+            <p class="flavour__meta">330 ml · 85 kcal · ₱65</p>
+          </li>
+        </ol>
+
+        <div class="picker" aria-label="Choose a flavour" role="group"></div>
+        <div class="turn__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story__text">
+        <h2 class="story__title reveal" id="story-title">If you can't taste the fruit, start again.</h2>
+        <div class="story__body">
+          <p>Swivel started in a Makati kitchen in 2024 with a soda maker, a crate of fruit and that one rule. Forty-one versions of Black Cherry later, it tasted like cherries.</p>
+          <p>We blend real juice into lightly sparkling water, add a little cane sugar and stop there. No artificial colours, no syrups, nothing you need to look up. The cans are the only loud part.</p>
+          <a class="btn" href="#find"><span class="btn__roll"><span>Find a store</span><span aria-hidden="true">Find a store</span></span></a>
+        </div>
+      </div>
+      <figure class="story__photo"><img src="img/life-street.webp" alt="A hand holds a cold, white Swivel can with a cherry stripe on a Manila street at sunset, a jeepney passing behind." width="1200" height="630" loading="lazy" decoding="async"></figure>
+      <div class="story__shelf" aria-hidden="true"></div>
+    </section>
+
+    <section class="numbers" aria-labelledby="numbers-title">
+      <h2 class="visually-hidden" id="numbers-title">In every can</h2>
+      <ul class="numbers__list">
+        <li><p class="numbers__value"><span class="count" data-to="12">12</span>%</p><p>real fruit juice</p></li>
+        <li><p class="numbers__value"><span class="count" data-to="85">85</span></p><p>calories, on average</p></li>
+        <li><p class="numbers__value"><span class="count" data-to="0">0</span></p><p>artificial colours</p></li>
+        <li><p class="numbers__value"><span class="count" data-to="330">330</span> ml</p><p>slim can, endlessly recyclable</p></li>
+      </ul>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-title">
+      <div class="menu__head">
+        <h2 class="reveal" id="menu-title">All six, side by side</h2>
+        <p>₱65 a can, or ₱360 for a six-pack of one flavour or a mix.</p>
+      </div>
+      <ul class="menu__list">
+        <li class="menu__row" style="--c:#A3124A"><h3>Black Cherry</h3><p>Dark, ripe cherry with a little almond on the finish.</p><p class="menu__meta">85 kcal</p><p class="menu__price">₱65</p></li>
+        <li class="menu__row" style="--c:#B5CF00"><h3>Key Lime</h3><p>Sharp lime zest and a pinch of sea salt.</p><p class="menu__meta">80 kcal</p><p class="menu__price">₱65</p></li>
+        <li class="menu__row" style="--c:#5A2BC4"><h3>Concord Grape</h3><p>Deep grape that tastes of the skin, not the sweets.</p><p class="menu__meta">90 kcal</p><p class="menu__price">₱65</p></li>
+        <li class="menu__row" style="--c:#FF8566"><h3>White Peach</h3><p>Soft and floral, barely sweet.</p><p class="menu__meta">85 kcal</p><p class="menu__price">₱65</p></li>
+        <li class="menu__row" style="--c:#FFB300"><h3>Pineapple</h3><p>Golden pineapple with a squeeze of ginger.</p><p class="menu__meta">95 kcal</p><p class="menu__price">₱65</p></li>
+        <li class="menu__row" style="--c:#2447D6"><h3>Blueberry</h3><p>Wild blueberry and a hint of vanilla bean.</p><p class="menu__meta">85 kcal</p><p class="menu__price">₱65</p></li>
+      </ul>
+      <div class="menu__follow" aria-hidden="true"></div>
+    </section>
+
+    <section class="find" id="find" aria-labelledby="find-title">
+      <div class="find__head">
+        <h2 class="reveal" id="find-title">Find it near you</h2>
+        <p>In the fridge at these shops. Stock moves fast on weekends, so call ahead for a full six.</p>
+      </div>
+      <div class="find__filter" role="group" aria-label="Filter stores by area">
+        <button type="button" aria-pressed="true" data-area="all">All</button>
+        <button type="button" aria-pressed="false" data-area="manila">Metro Manila</button>
+        <button type="button" aria-pressed="false" data-area="pampanga">Pampanga</button>
+        <button type="button" aria-pressed="false" data-area="cebu">Cebu</button>
+      </div>
+      <ul class="find__list" aria-live="polite">
+        <li data-area="manila"><h3>The Good Shelf</h3><p>5th Ave cor. 26th St, Bonifacio Global City, Taguig</p><p class="find__hours">Daily 8:00–22:00</p></li>
+        <li data-area="manila"><h3>Kanto Pantry</h3><p>128 Jupiter St, Bel-Air, Makati</p><p class="find__hours">Daily 7:00–23:00</p></li>
+        <li data-area="manila"><h3>Maginhawa Bottle Room</h3><p>54 Maginhawa St, Teachers Village, Quezon City</p><p class="find__hours">Tue–Sun 11:00–23:00</p></li>
+        <li data-area="manila"><h3>Little Ermita Deli</h3><p>1460 Mabini St, Ermita, Manila</p><p class="find__hours">Daily 9:00–21:00</p></li>
+        <li data-area="pampanga"><h3>Balibago Night Store</h3><p>Fields Ave, Balibago, Angeles City</p><p class="find__hours">Open 24 hours</p></li>
+        <li data-area="pampanga"><h3>Clark Pantry &amp; Co.</h3><p>Manuel A. Roxas Hwy, Clark Freeport Zone</p><p class="find__hours">Daily 9:00–21:00</p></li>
+        <li data-area="cebu"><h3>Lahug Provisions</h3><p>Salinas Dr, Lahug, Cebu City</p><p class="find__hours">Daily 7:00–22:00</p></li>
+        <li data-area="cebu"><h3>Maxilom Mini Mart</h3><p>Gen. Maxilom Ave, Cebu City</p><p class="find__hours">Open 24 hours</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__mark" aria-hidden="true">swivel</p>
+    <div class="foot__row">
+      <p>@drinkswivel on Instagram and TikTok</p>
+      <p>Made in Makati. Please recycle the can.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

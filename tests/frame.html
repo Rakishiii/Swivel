@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Dev helper: shows the site at an exact viewport size, e.g. frame.html?w=375&h=667.
+     Scroll the framed page from the console: frames[0].scrollTo(0, 2000) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Frame test</title>
+  <style>
+    body { margin: 0; background: #ddd; font: 14px system-ui; }
+    p { margin: 8px; }
+    iframe { border: 0; background: #fff; transform-origin: 0 0; display: block; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <p id="label"></p>
+  <iframe id="f" src="../index.html" title="Site under test"></iframe>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const w = +q.get('w') || 375, h = +q.get('h') || 667;
+    const f = document.getElementById('f');
+    if (q.has('still')) f.src = '../index.html?still';
+    // Scale down only when the frame is bigger than the window, so phones show at 1:1.
+    const s = Math.min(1, (innerWidth - 16) / w, (innerHeight - 40) / h);
+    Object.assign(f, { width: w, height: h });
+    f.style.transform = `scale(${s})`;
+    document.getElementById('label').textContent = `${w} x ${h} at ${Math.round(s * 100)}%`;
+  </script>
+</body>
+</html>
